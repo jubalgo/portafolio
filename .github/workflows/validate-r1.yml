@@ -1,0 +1,28 @@
+name: Validación R1
+
+on:
+  push:
+    branches:
+      - r1/astro
+  pull_request:
+    branches:
+      - main
+
+env:
+  ASTRO_TELEMETRY_DISABLED: "1"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build

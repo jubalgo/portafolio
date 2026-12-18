@@ -1,1 +1,10 @@
 *.vscode
+
+# Astro and npm-generated files
+node_modules/
+.astro/
+dist/
+*.log
+.env
+.env.*
+!.env.example
