@@ -1,0 +1,77 @@
+---
+import symbol from '../assets/jubalgo-symbol.svg?url';
+import ThemeToggle from './ThemeToggle.astro';
+
+const links = [
+  { href: '/', label: 'Inicio' },
+  { href: '/about/', label: 'Sobre mí' },
+  { href: '/projects/', label: 'Proyectos' },
+];
+const active = (href: string) => Astro.url.pathname.replace(/\/$/, '') === href.replace(/\/$/, '');
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Jubalgo — Inicio">
+      <img src={symbol} width="44" height="44" alt="" />
+      <span>Jubalgo</span>
+    </a>
+    <button type="button" class="icon-button menu-toggle" data-menu-toggle aria-controls="primary-navigation" aria-expanded="false" aria-label="Menú de navegación" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav id="primary-navigation" class="navigation" aria-label="Principal">
+      <ul>
+        {links.map(({ href, label }) => <li><a href={href} aria-current={active(href) ? 'page' : undefined}>{label}</a></li>)}
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="theme-control"><ThemeToggle /></div>
+  </div>
+</header>
+<style>
+  .site-header { border-bottom: 1px solid var(--border); }
+  .header-inner { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding-block: 1rem; }
+  .brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--text); font-weight: 600; text-decoration: none; font-size: 1.125rem; }
+  .brand img { width: 44px; height: 44px; }
+  .menu-toggle { margin-inline-start: auto; }
+  .theme-control { display: flex; align-items: center; }
+  .theme-control:has(button[hidden]) { display: none; }
+  .navigation { flex-basis: 100%; }
+  ul { display: flex; flex-wrap: wrap; gap: .25rem .75rem; margin: 0; padding: 0; list-style: none; }
+  .navigation a { display: flex; align-items: center; min-height: 44px; padding: .35rem .5rem; border-bottom: 2px solid transparent; color: var(--muted); font-size: .9375rem; text-decoration: none; }
+  .navigation a:hover { color: var(--accent); }
+  .navigation a[aria-current='page'] { color: var(--text); border-color: var(--accent); font-weight: 600; }
+  @media (max-width: 47.99rem) {
+    .header-inner { column-gap: .5rem; }
+    .navigation { order: 2; }
+    .navigation[data-collapsed='true'] { display: none; }
+    .navigation ul { flex-direction: column; align-items: stretch; }
+    .navigation a { width: fit-content; }
+  }
+  @media (min-width: 48rem) {
+    .header-inner { flex-wrap: nowrap; gap: 1.5rem; }
+    .navigation { flex-basis: auto; margin-inline-start: auto; }
+    .theme-control { margin-inline-start: 0; }
+    .menu-toggle { display: none !important; }
+  }
+</style>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const nav = document.getElementById('primary-navigation');
+  if (toggle && nav) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      nav.dataset.collapsed = String(!open);
+    };
+    setOpen(false);
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        if (window.matchMedia('(max-width: 47.99rem)').matches) toggle.focus();
+      }
+    };
+    nav.addEventListener('keydown', closeOnEscape);
+    toggle.addEventListener('keydown', closeOnEscape);
+  }
+</script>

@@ -1,0 +1,41 @@
+---
+import signatureLight from '../assets/jubalgo-signature-light.webp';
+import signatureDark from '../assets/jubalgo-signature-dark.webp';
+import { Image } from 'astro:assets';
+---
+<footer class="site-footer" id="contacto">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="/" aria-label="Jubalgo — Inicio">
+        <Image src={signatureLight} alt="" width={396} height={144} class="signature light" loading="lazy" />
+        <Image src={signatureDark} alt="" width={396} height={144} class="signature dark" loading="lazy" />
+      </a>
+      <p class="muted owner">Junior Balcázar Gonzales</p>
+    </div>
+    <div class="contact">
+      <h2>Contacto</h2>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/jbgonzales/">LinkedIn</a></li>
+        <li><a href="https://github.com/jubalgo">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/jbgonzales/">Solicitar CV</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<style>
+  .site-footer { border-top: 1px solid var(--border); padding-block: var(--space-5); }
+  .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5); }
+  .footer-brand a { display: inline-block; }
+  .signature { width: 198px; height: auto; }
+  .owner { font-size: .875rem; }
+  .dark { display: none; }
+  :global(html[data-theme='dark']) .light { display: none; }
+  :global(html[data-theme='dark']) .dark { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :global(html:not([data-theme])) .light { display: none; }
+    :global(html:not([data-theme])) .dark { display: block; }
+  }
+  .contact h2 { font-size: 1rem; letter-spacing: 0; }
+  ul { display: flex; gap: .25rem 1.25rem; flex-wrap: wrap; list-style: none; margin: .25rem 0 0; padding: 0; }
+  a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; }
+</style>
