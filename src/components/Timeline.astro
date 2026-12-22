@@ -1,0 +1,33 @@
+---
+import type { Milestone } from '../data/profile';
+interface Props { title: string; id: string; milestones: readonly Milestone[] }
+const { title, id, milestones } = Astro.props;
+---
+<section class="timeline" aria-labelledby={id}>
+  <h2 id={id}>{title}</h2>
+  <ol class="entries">
+    {milestones.map(({ period, title, organization, description }) => (
+      <li class="entry">
+        <p class="period">{period}</p>
+        <div class="entry-content">
+          <h3>{title}</h3>
+          <p class="organization">{organization}</p>
+          {description && <p class="description muted">{description}</p>}
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+<style>
+  .timeline h2 { margin-bottom: var(--space-5); }
+  .entries { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  .entry { display: grid; gap: .75rem; padding-block: 1.5rem; border-bottom: 1px solid var(--border); }
+  .period { color: var(--muted); font-size: .875rem; font-weight: 400; }
+  .entry-content h3 { font-size: 1.2rem; }
+  .organization { margin-top: .35rem; font-weight: 600; color: var(--accent); font-size: .95rem; }
+  .description { margin-top: .5rem; }
+  @media (min-width: 48rem) {
+    .entry { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 2rem; }
+    .period { padding-top: .2rem; }
+  }
+</style>

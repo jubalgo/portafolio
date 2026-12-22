@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../../assets/img/img-hero.png';
+import { profile } from '../data/profile';
+---
+<section class="container hero" aria-labelledby="nombre">
+  <div class="hero-copy">
+    <h1 id="nombre">{profile.name}</h1>
+    <p class="headline">{profile.title}.</p>
+    <p class="intro muted">{profile.introduction}</p>
+    <div class="actions">
+      <a class="button button--primary" href="/projects/">Explorar proyectos</a>
+      <a class="button button--secondary" href="/about/">Sobre mí</a>
+    </div>
+  </div>
+  <div class="portrait">
+    <Image
+      src={portrait}
+      alt="Junior Balcázar"
+      widths={[320, 480, 700]}
+      sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1120px) 38vw, 430px"
+      format="webp"
+      quality={82}
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </div>
+</section>
+<style>
+  .hero {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    padding-block: clamp(2.75rem, 6vw, 5.5rem);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-copy { max-width: 42rem; }
+  .headline {
+    margin-top: 1.25rem;
+    color: var(--accent);
+    font-size: clamp(1.35rem, 2.5vw, 2rem);
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: -.025em;
+  }
+  .intro { margin-block: 1.5rem 1.75rem; font-size: clamp(1rem, 1.4vw, 1.125rem); }
+  .portrait { width: min(100%, 27rem); margin-inline: auto; }
+  .portrait img { width: 100%; height: auto; }
+  @media (min-width: 48rem) {
+    .hero { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+    .portrait { margin-inline: auto 0; }
+  }
+</style>

@@ -1,9 +1,32 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Timeline from '../components/Timeline.astro';
+import { profile, experience, education } from '../data/profile';
 ---
-<BaseLayout title="Sobre mí">
-  <section class="container section flow">
-    <h1>Sobre mí</h1>
-    <p class="muted">Trayectoria profesional y formación en preparación.</p>
-  </section>
+<BaseLayout title="Sobre mí" description="Trayectoria profesional y formación de Junior Balcázar: ingeniería de software, automatización y análisis de datos.">
+  <div class="container about">
+    <section class="intro flow prose" aria-labelledby="sobre-mi">
+      <h1 id="sobre-mi">Sobre mí</h1>
+      {profile.biography.map((paragraph) => <p class="muted">{paragraph}</p>)}
+    </section>
+    <div class="timelines">
+      <Timeline title="Experiencia profesional" id="experiencia" milestones={experience} />
+      <Timeline title="Formación académica" id="formacion" milestones={education} />
+    </div>
+    <section class="further" aria-labelledby="continuar">
+      <h2 id="continuar">Conoce mi trabajo</h2>
+      <div class="actions">
+        <a class="button button--primary" href="/projects/">Explorar proyectos</a>
+        <a class="button button--secondary" href="https://www.linkedin.com/in/jbgonzales/">Solicitar CV</a>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
+<style>
+  .about { padding-block: clamp(3rem, 7vw, 6rem); }
+  .intro { max-width: 48rem; }
+  .intro p { font-size: clamp(1rem, 1.4vw, 1.125rem); }
+  .timelines { display: grid; gap: clamp(3rem, 6vw, 5rem); margin-block: clamp(3rem, 6vw, 5rem); max-width: 58rem; }
+  .further { border-top: 1px solid var(--border); padding-top: 2rem; }
+  .further h2 { margin-bottom: 1.25rem; }
+</style>
