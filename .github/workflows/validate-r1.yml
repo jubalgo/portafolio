@@ -26,3 +26,8 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
+      - run: node scripts/check-seo.mjs
+      - run: npm run build
+        env:
+          R1_INDEXABLE: "1"
+      - run: node scripts/check-seo.mjs --release

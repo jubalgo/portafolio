@@ -6,14 +6,14 @@ import { featuredProjects } from '../data/projects';
 import { profile, experience } from '../data/profile';
 const current = experience[0];
 ---
-<BaseLayout title="Junior Balcázar" description={profile.title + '. ' + profile.introduction}>
+<BaseLayout title={profile.name} description={profile.title + '. ' + profile.introduction}>
   <Hero />
-  <section class="current-section" aria-labelledby="actualidad">
+  <section id="about-me" class="current-section" aria-labelledby="actualidad">
     <div class="container current-inner">
       <div>
         <h2 id="actualidad">Mi trayectoria</h2>
         <p class="muted context">Mi trayectoria comenzó en el análisis de datos y la mejora de procesos. Esa experiencia sigue formando parte de mi manera de entender la ingeniería de software.</p>
-        <a class="trajectory-link" href="/about/">Conoce mi experiencia y formación <span aria-hidden="true">→</span></a>
+        <a id="background" class="trajectory-link" href="/about/">Conoce mi experiencia y formación <span aria-hidden="true">→</span></a>
       </div>
       <div class="current-role">
         <p class="muted">{current.period}</p>
@@ -23,7 +23,7 @@ const current = experience[0];
     </div>
   </section>
   {featuredProjects.length > 0 && (
-    <section class="container section featured" aria-labelledby="destacados">
+    <section id="services" class="container section featured" aria-labelledby="destacados">
       <div class="featured-heading">
         <h2 id="destacados">Proyectos destacados</h2>
         <a class="trajectory-link" href="/projects/">Ver todos los proyectos <span aria-hidden="true">→</span></a>

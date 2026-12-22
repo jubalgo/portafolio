@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import portrait from '../../assets/img/img-hero.png';
 import { profile } from '../data/profile';
 ---
-<section class="container hero" aria-labelledby="nombre">
+<section id="home" class="container hero" aria-labelledby="nombre">
   <div class="hero-copy">
     <h1 id="nombre">{profile.name}</h1>
     <p class="headline">{profile.title}.</p>

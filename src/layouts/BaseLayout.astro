@@ -6,17 +6,75 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { getImage } from 'astro:assets';
+import portrait from '../../assets/img/img-hero.png';
+import { profile } from '../data/profile';
+import { contact } from '../data/contact';
+import { canonicalPath, indexableBuild } from '../data/seo';
 interface Props { title: string; description?: string; }
 const { title, description } = Astro.props;
+const path = canonicalPath(Astro.url.pathname);
+if (!Astro.site) throw new Error('Configurar el origen canónico en Astro.');
+const canonical = path ? new URL(path, Astro.site).href : undefined;
+const pageTitle = title + ' — Jubalgo';
+const robots = indexableBuild && canonical ? 'index, follow' : 'noindex, nofollow';
+const socialImage = canonical ? await getImage({ src: portrait, format: 'png', width: 700 }) : undefined;
+const socialImageURL = socialImage ? new URL(socialImage.src, Astro.site).href : undefined;
+const root = new URL('/', Astro.site).href;
+const structuredData = path === '/' ? {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': root + '#person',
+      name: profile.name,
+      url: root,
+      image: socialImageURL,
+      sameAs: [contact.linkedin, contact.github],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': root + '#website',
+      name: 'Jubalgo',
+      url: root,
+      inLanguage: 'es',
+      author: { '@id': root + '#person' },
+    },
+  ],
+} : undefined;
 ---
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
+    <meta name="robots" content={robots} />
     {description && <meta name="description" content={description} />}
-    <title>{title} — Jubalgo</title>
+    <title>{pageTitle}</title>
+    {canonical && (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="es_ES" />
+        <meta property="og:site_name" content="Jubalgo" />
+        <meta property="og:title" content={pageTitle} />
+        {description && <meta property="og:description" content={description} />}
+        <meta property="og:url" content={canonical} />
+        {socialImageURL && (
+          <>
+            <meta property="og:image" content={socialImageURL} />
+            <meta property="og:image:alt" content="Retrato de Junior Balcázar" />
+            <meta property="og:image:width" content="700" />
+            <meta property="og:image:height" content="800" />
+          </>
+        )}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={pageTitle} />
+        {description && <meta name="twitter:description" content={description} />}
+        {socialImageURL && <meta name="twitter:image" content={socialImageURL} />}
+      </>
+    )}
+    {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <script is:inline>
       try {
