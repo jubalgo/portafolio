@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Página no encontrada" description="La página solicitada no está disponible.">
+  <section class="container section missing" aria-labelledby="no-encontrada">
+    <p class="error-code" aria-hidden="true">404</p>
+    <h1 id="no-encontrada">Página no encontrada</h1>
+    <p class="muted">Es posible que la dirección haya cambiado o que la página ya no esté disponible.</p>
+    <div class="actions">
+      <a class="button button--primary" href="/">Volver al inicio</a>
+      <a class="button button--secondary" href="/projects/">Explorar proyectos</a>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .missing { display: grid; justify-items: start; gap: var(--space-4); padding-block: clamp(4rem, 9vw, 8rem); }
+  .error-code { font-size: clamp(3rem, 10vw, 6rem); font-weight: 600; line-height: 1; letter-spacing: -.05em; color: var(--accent); }
+  .actions { margin-top: .5rem; }
+</style>

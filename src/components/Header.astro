@@ -71,6 +71,7 @@ const active = (href: string) => Astro.url.pathname.replace(/\/$/, '') === href.
         if (window.matchMedia('(max-width: 47.99rem)').matches) toggle.focus();
       }
     };
+    nav.querySelector('a[href="#contacto"]')?.addEventListener('click', () => setOpen(false));
     nav.addEventListener('keydown', closeOnEscape);
     toggle.addEventListener('keydown', closeOnEscape);
   }

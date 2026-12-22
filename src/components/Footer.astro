@@ -2,8 +2,9 @@
 import signatureLight from '../assets/jubalgo-signature-light.webp';
 import signatureDark from '../assets/jubalgo-signature-dark.webp';
 import { Image } from 'astro:assets';
+import { contact } from '../data/contact';
 ---
-<footer class="site-footer" id="contacto">
+<footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-brand">
       <a href="/" aria-label="Jubalgo — Inicio">
@@ -12,14 +13,15 @@ import { Image } from 'astro:assets';
       </a>
       <p class="muted owner">Junior Balcázar Gonzales</p>
     </div>
-    <div class="contact">
-      <h2>Contacto</h2>
+    <section class="contact" id="contacto" tabindex="-1" aria-labelledby="contacto-titulo">
+      <h2 id="contacto-titulo">Contacto</h2>
+      <p class="muted">Contacta conmigo o solicita mi CV a través de LinkedIn.</p>
       <ul>
-        <li><a href="https://www.linkedin.com/in/jbgonzales/">LinkedIn</a></li>
-        <li><a href="https://github.com/jubalgo">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/jbgonzales/">Solicitar CV</a></li>
+        <li><a href={contact.linkedin}>LinkedIn</a></li>
+        <li><a href={contact.github}>GitHub</a></li>
+        <li><a href={contact.requestCV} aria-label="Solicitar CV por LinkedIn">Solicitar CV</a></li>
       </ul>
-    </div>
+    </section>
   </div>
 </footer>
 <style>
@@ -35,6 +37,7 @@ import { Image } from 'astro:assets';
     :global(html:not([data-theme])) .light { display: none; }
     :global(html:not([data-theme])) .dark { display: block; }
   }
+  .contact p { font-size: .875rem; margin-top: .5rem; }
   .contact h2 { font-size: 1rem; letter-spacing: 0; }
   ul { display: flex; gap: .25rem 1.25rem; flex-wrap: wrap; list-style: none; margin: .25rem 0 0; padding: 0; }
   a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; }
