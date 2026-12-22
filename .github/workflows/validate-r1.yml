@@ -31,3 +31,5 @@ jobs:
         env:
           R1_INDEXABLE: "1"
       - run: node scripts/check-seo.mjs --release
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
