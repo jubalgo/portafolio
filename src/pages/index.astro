@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import { featuredProjects } from '../data/projects';
 import { profile, experience } from '../data/profile';
 const current = experience[0];
 ---
@@ -20,8 +22,20 @@ const current = experience[0];
       </div>
     </div>
   </section>
+  {featuredProjects.length > 0 && (
+    <section class="container section featured" aria-labelledby="destacados">
+      <div class="featured-heading">
+        <h2 id="destacados">Proyectos destacados</h2>
+        <a class="trajectory-link" href="/projects/">Ver todos los proyectos <span aria-hidden="true">→</span></a>
+      </div>
+      <ProjectGrid projects={featuredProjects} compact />
+    </section>
+  )}
 </BaseLayout>
 <style>
+  .featured { display: grid; gap: var(--space-4); }
+  .featured-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; }
+  .featured-heading .trajectory-link { margin: 0; }
   .current-section { background: var(--surface); border-block: 1px solid var(--border); }
   .current-inner { display: grid; gap: 2rem; align-items: center; padding-block: clamp(2.5rem, 5vw, 4rem); }
   .context { margin-top: .85rem; }

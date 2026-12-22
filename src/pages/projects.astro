@@ -1,9 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import { projects } from '../data/projects';
 ---
-<BaseLayout title="Proyectos">
-  <section class="container section flow">
-    <h1>Proyectos</h1>
-    <p class="muted">Selección de proyectos en preparación.</p>
+<BaseLayout title="Proyectos" description="Proyectos seleccionados de desarrollo de software, seguridad y tecnología con propósito social.">
+  <section class="container section projects-section" aria-labelledby="proyectos">
+    <div class="flow">
+      <h1 id="proyectos">Proyectos</h1>
+      <p class="muted">Una selección de proyectos en los que he aplicado la ingeniería de software a necesidades reales, desde la privacidad de la información hasta la colaboración con propósito social.</p>
+    </div>
+    <ProjectGrid projects={projects} />
   </section>
 </BaseLayout>
+<style>
+  .projects-section { display: grid; gap: clamp(2rem, 5vw, 3rem); }
+</style>
