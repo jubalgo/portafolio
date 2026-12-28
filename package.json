@@ -1,0 +1,27 @@
+{
+  "name": "jubalgo-website",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x",
+    "npm": ">=11"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test:browser": "node scripts/check-browser.mjs"
+  },
+  "dependencies": {
+    "@fontsource/poppins": "5.3.1",
+    "astro": "7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "axe-core": "4.14.1",
+    "playwright": "1.66.1",
+    "typescript": "5.9.3"
+  }
+}

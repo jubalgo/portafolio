@@ -1,0 +1,42 @@
+name: Validación R1
+
+on:
+  push:
+    branches:
+      - r1/astro
+  pull_request:
+    branches:
+      - main
+
+env:
+  ASTRO_TELEMETRY_DISABLED: "1"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node scripts/check-seo.mjs
+      - run: npm run build
+        env:
+          R1_INDEXABLE: "1"
+      - run: node scripts/check-seo.mjs --release
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - name: Checkout historical source for rollback rehearsal
+        uses: actions/checkout@v6
+        with:
+          ref: 66fa4f2ed120d5d17f24d3ca28c23ca4d080014c
+          path: .rollback-source
+          persist-credentials: false
+      - run: node scripts/check-release.mjs .rollback-source

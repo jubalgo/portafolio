@@ -1,0 +1,15 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import type { Project } from '../data/projects';
+interface Props { projects: readonly Project[]; compact?: boolean }
+const { projects, compact = false } = Astro.props;
+---
+<ul class="project-grid">
+  {projects.map(project => <li><ProjectCard project={project} compact={compact} /></li>)}
+</ul>
+<style>
+  .project-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); list-style: none; margin: 0; padding: 0; }
+  .project-grid > li { display: flex; min-width: 0; }
+  .project-grid > li > :global(article) { width: 100%; }
+  @media (min-width: 48rem) { .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

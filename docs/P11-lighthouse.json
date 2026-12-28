@@ -1,0 +1,510 @@
+{
+  "date": "2026-12-22",
+  "lighthouse": "13.8.0",
+  "chromium": "158.0.8127.0",
+  "origin": "Astro preview (localhost, release indexable)",
+  "notes": [
+    "Three independent launches per route/profile, simulated throttling. Initial home audit repeated after fix: original first mobile run had CLS 0.2246825397997133 and TBT 1031.9665 ms; all final home metrics from rerun. About and projects unchanged.",
+    "Not PSI production, no field data."
+  ],
+  "results": {
+    "home-mobile": {
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screenEmulation": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "runs": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 763.582,
+            "largest-contentful-paint": 1213.582,
+            "total-blocking-time": 26,
+            "cumulative-layout-shift": 0,
+            "speed-index": 1340.51566,
+            "total-byte-weight": 72772
+          }
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 753.541,
+            "largest-contentful-paint": 1203.541,
+            "total-blocking-time": 0,
+            "cumulative-layout-shift": 0,
+            "speed-index": 1143.13517,
+            "total-byte-weight": 72772
+          }
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 753.776,
+            "largest-contentful-paint": 1203.776,
+            "total-blocking-time": 0,
+            "cumulative-layout-shift": 0,
+            "speed-index": 1082.29152,
+            "total-byte-weight": 72772
+          }
+        }
+      ],
+      "median": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "first-contentful-paint": 753.776,
+          "largest-contentful-paint": 1203.776,
+          "total-blocking-time": 0,
+          "cumulative-layout-shift": 0,
+          "speed-index": 1143.13517,
+          "total-byte-weight": 72772
+        }
+      }
+    },
+    "home-desktop": {
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0,
+        "cpuSlowdownMultiplier": 1
+      },
+      "screenEmulation": {
+        "mobile": false,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1,
+        "disabled": false
+      },
+      "runs": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 209.089,
+            "largest-contentful-paint": 289.089,
+            "total-blocking-time": 0,
+            "cumulative-layout-shift": 0.00087,
+            "speed-index": 340.2109,
+            "total-byte-weight": 62566
+          }
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 204.639,
+            "largest-contentful-paint": 284.639,
+            "total-blocking-time": 0,
+            "cumulative-layout-shift": 0.00087,
+            "speed-index": 338.00169,
+            "total-byte-weight": 62566
+          }
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 205.42,
+            "largest-contentful-paint": 285.42,
+            "total-blocking-time": 0,
+            "cumulative-layout-shift": 0.00015,
+            "speed-index": 382.42022,
+            "total-byte-weight": 62566
+          }
+        }
+      ],
+      "median": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "first-contentful-paint": 205.42,
+          "largest-contentful-paint": 285.42,
+          "total-blocking-time": 0,
+          "cumulative-layout-shift": 0.00087,
+          "speed-index": 340.2109,
+          "total-byte-weight": 62566
+        }
+      }
+    },
+    "about-mobile": {
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screenEmulation": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "runs": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 753.456,
+            "largest-contentful-paint": 753.456,
+            "total-blocking-time": 30.636,
+            "cumulative-layout-shift": 0.02247,
+            "speed-index": 1286.75503,
+            "total-byte-weight": 37729
+          }
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 752.234,
+            "largest-contentful-paint": 752.234,
+            "total-blocking-time": 0,
+            "cumulative-layout-shift": 0.02247,
+            "speed-index": 1066.96719,
+            "total-byte-weight": 37729
+          }
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 756.692,
+            "largest-contentful-paint": 756.692,
+            "total-blocking-time": 0,
+            "cumulative-layout-shift": 0.02247,
+            "speed-index": 1119.40816,
+            "total-byte-weight": 37729
+          }
+        }
+      ],
+      "median": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "first-contentful-paint": 753.456,
+          "largest-contentful-paint": 753.456,
+          "total-blocking-time": 0,
+          "cumulative-layout-shift": 0.02247,
+          "speed-index": 1119.40816,
+          "total-byte-weight": 37729
+        }
+      }
+    },
+    "about-desktop": {
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0,
+        "cpuSlowdownMultiplier": 1
+      },
+      "screenEmulation": {
+        "mobile": false,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1,
+        "disabled": false
+      },
+      "runs": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 204.72,
+            "largest-contentful-paint": 204.72,
+            "total-blocking-time": 0,
+            "cumulative-layout-shift": 0.00086,
+            "speed-index": 342.941,
+            "total-byte-weight": 37729
+          }
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 203.526,
+            "largest-contentful-paint": 203.526,
+            "total-blocking-time": 0,
+            "cumulative-layout-shift": 0.00086,
+            "speed-index": 289.29227,
+            "total-byte-weight": 37729
+          }
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 207.524,
+            "largest-contentful-paint": 207.524,
+            "total-blocking-time": 0,
+            "cumulative-layout-shift": 0.00086,
+            "speed-index": 388.86755,
+            "total-byte-weight": 37729
+          }
+        }
+      ],
+      "median": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "first-contentful-paint": 204.72,
+          "largest-contentful-paint": 204.72,
+          "total-blocking-time": 0,
+          "cumulative-layout-shift": 0.00086,
+          "speed-index": 342.941,
+          "total-byte-weight": 37729
+        }
+      }
+    },
+    "projects-mobile": {
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screenEmulation": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "runs": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 754.392,
+            "largest-contentful-paint": 754.392,
+            "total-blocking-time": 0,
+            "cumulative-layout-shift": 0.01734,
+            "speed-index": 1133.28914,
+            "total-byte-weight": 37747
+          }
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 755.102,
+            "largest-contentful-paint": 755.102,
+            "total-blocking-time": 0,
+            "cumulative-layout-shift": 0.01734,
+            "speed-index": 1084.85256,
+            "total-byte-weight": 37747
+          }
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 753.754,
+            "largest-contentful-paint": 753.754,
+            "total-blocking-time": 0,
+            "cumulative-layout-shift": 0.01734,
+            "speed-index": 1126.84447,
+            "total-byte-weight": 37747
+          }
+        }
+      ],
+      "median": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "first-contentful-paint": 754.392,
+          "largest-contentful-paint": 754.392,
+          "total-blocking-time": 0,
+          "cumulative-layout-shift": 0.01734,
+          "speed-index": 1126.84447,
+          "total-byte-weight": 37747
+        }
+      }
+    },
+    "projects-desktop": {
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0,
+        "cpuSlowdownMultiplier": 1
+      },
+      "screenEmulation": {
+        "mobile": false,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1,
+        "disabled": false
+      },
+      "runs": [
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 211.026,
+            "largest-contentful-paint": 211.026,
+            "total-blocking-time": 0,
+            "cumulative-layout-shift": 0.00098,
+            "speed-index": 409.04258,
+            "total-byte-weight": 37747
+          }
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 206.434,
+            "largest-contentful-paint": 206.434,
+            "total-blocking-time": 0,
+            "cumulative-layout-shift": 0.00098,
+            "speed-index": 365.51807,
+            "total-byte-weight": 37747
+          }
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "metrics": {
+            "first-contentful-paint": 209.238,
+            "largest-contentful-paint": 209.238,
+            "total-blocking-time": 0,
+            "cumulative-layout-shift": 0.00025,
+            "speed-index": 415.32733,
+            "total-byte-weight": 37747
+          }
+        }
+      ],
+      "median": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "metrics": {
+          "first-contentful-paint": 209.238,
+          "largest-contentful-paint": 209.238,
+          "total-blocking-time": 0,
+          "cumulative-layout-shift": 0.00098,
+          "speed-index": 409.04258,
+          "total-byte-weight": 37747
+        }
+      }
+    }
+  }
+}
