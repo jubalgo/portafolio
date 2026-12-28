@@ -1,47 +1,54 @@
-# Portafolio WEB - Junior Balcázar Gonzales (JuDev)
+# Jubalgo — Portafolio profesional
 
-## 🧾Descripción
+Sitio personal de Junior Balcázar Gonzales. R1 es una evolución del sitio anterior, centrada en identidad profesional, trayectoria, proyectos seleccionados y contacto directo mediante LinkedIn. Astro estático, TypeScript y CSS nativo; sin backend, formulario, analítica ni PDF publicado en el artefacto R1.
 
-Este es un portafolio personal que presenta mis habilidades, experiencia y servicios como ingeniero de software con más de 8 años de experiencia en reporting y análisis de bases de datos. El portafolio está diseñado para ser responsivo y ofrecer una experiencia de usuario atractiva tanto en dispositivos móviles como de escritorio.
+**Estado:** candidato R1 en `r1/astro`. El sitio vigente continúa en GitHub Pages con el dominio `juniorbalcazarbc.com` hasta que el propietario autorice la publicación. No usar la raíz histórica como artefacto de R1.
 
-## 📂Estructura del Proyecto
+## Desarrollo
 
-- **index.html**: Página principal con la estructura básica del portafolio.
-- **assets/css/main.css**: Estilos principales del sitio.
-- **assets/js/main.js**: Manejo de la lógica de temas, validación de formularios, y otras funcionalidades interactivas.
-- **assets/js/Typewriter.js**: Lógica para la animación del efecto de máquina de escribir en el nombre.
-- **assets/js/cardMove.js**: Controlador de movimiento de tarjetas en la sección de servicios.
-- **assets/img/**: Imágenes utilizadas en el sitio.
-- **assets/doc/**: Documentos relevantes como mi CV.
+Requiere Node 24 y npm 11 (ver `.nvmrc` y `package.json`).
 
-## 🚀Funcionalidades
+```sh
+git clone https://github.com/jubalgo/portafolio.git
+cd portafolio
+git switch r1/astro
+npm ci
+npm run dev
+```
 
-- **Tema Oscuro/Claro**: El sitio soporta tema oscuro y claro, con la preferencia del usuario guardada en `localStorage`.
-- **Formulario de Contacto**: Permite a los usuarios contactarse directamente a través del sitio, con validación integrada.
-- **Animación de Máquina de Escribir**: Efecto dinámico en la sección principal.
+`npm run build` genera `dist/` noindex por defecto; `npm run preview` sirve el resultado local. No publicar previews: noindex no es control de acceso.
 
-## ⚙️Instalación
+## Estructura
 
-1. Clona el repositorio:
-   `git clone https://github.com/judev-jbg/portafolio.git`
+- `src/pages/`: rutas Inicio, Sobre mí, Proyectos y 404; robots y sitemap.
+- `src/components/`, `src/layouts/`, `src/styles/`: interfaz, navegación y temas.
+- `src/data/`: contenidos y enlaces profesionales (revisar antes de publicar).
+- `src/assets/` y `public/`: recursos propios y públicos, CNAME y worker de transición.
+- `scripts/`: validaciones SEO, navegador y ensayo de release.
+- `docs/`: evidencias por incremento P05–P12.
 
-2. Navega al directorio del proyecto:
-   `cd portfolio`
+Los archivos raíz de la versión anterior y su historial se conservan para trazabilidad y recuperación. No forman parte de `dist/` salvo recursos expresamente importados. El PDF histórico no se copia a la compilación R1; su existencia en Git o cachés previas es independiente.
 
-3. Abre index.html en tu navegador favorito.
+## Validación
 
-## 👨‍💻Uso
+```sh
+npm ci
+npm run check
+npm run build
+node scripts/check-seo.mjs
+R1_INDEXABLE=1 npm run build
+node scripts/check-seo.mjs --release
+npx playwright install --with-deps chromium
+npm run test:browser
+node scripts/check-release.mjs --candidate-only
+```
 
-• Personalización: Modifica los archivos `HTML`, `CSS` y `JS` según tus necesidades.
-• Despliegue: Puedes desplegar este sitio fácilmente en plataformas como GitHub Pages o Netlify.
+El CI de validación no publica. Además ensaya el retorno a un checkout del commit histórico fijado. Véanse [P11](docs/P11.md) y [P12](docs/P12.md). No publicar el resultado indexable fuera del gate de release.
 
-## 🤝Contribuciones
+## Publicación y recuperación
 
-Las contribuciones son bienvenidas. Por favor, realiza un fork de este repositorio y envía un pull request con tus mejoras.
+GitHub Pages mediante workflow manual, condicionado a aprobación del propietario y a la configuración de Pages. Solo se carga `dist/`. Consultar [runbook P12](docs/P12.md); no ejecutar el workflow ni cambiar Settings/DNS hasta autorización explícita. La recuperación histórica volvería a exponer recursos retirados, incluido el CV: requiere decisión específica.
 
-## 📝Licencia
+## Autor y licencias
 
-## Este proyecto está bajo la Licencia MIT. Consulta el archivo LICENSE para más detalles.
-
-- **LinkedIn**: [jbgonzales](https://www.linkedin.com/in/jbgonzales/)
-  > Autor: Judev
+Junior Balcázar Gonzales — [LinkedIn](https://www.linkedin.com/in/jbgonzales/). El README histórico citaba licencia MIT, pero no consta un archivo LICENSE en el árbol de referencia; no se introduce ni amplía una licencia por este cambio documental. Ver avisos de recursos y tipografías en `public/licenses/`; verificar derechos antes de reutilizar materiales.
